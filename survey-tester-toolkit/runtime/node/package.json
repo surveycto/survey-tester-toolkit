@@ -1,0 +1,9 @@
+{
+  "name": "surveycto-study-form-check-browser-runtime",
+  "private": true,
+  "description": "Browser runtime for the packaged browser tool (scripts/browser_tool.mjs). Installed by scripts/setup.py install with npm ci.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "playwright-core": "1.59.1"
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "format": "sfc-edition/1",
+ "edition": "dime",
+ "version": "0.4.25",
+ "title": "public edition (browser testing)",
+ "routes": [
+  "browser"
+ ],
+ "not_included": {
+  "direct_server": "Direct server setup is not included. Sign in privately and let the assistant upload through the console, or sign in and upload the prepared copy yourself and supply the test link."
+ },
+ "python_roles": {
+  "preparation_runtime": [
+   "openpyxl"
+  ],
+  "reporting_runtime": [
+   "markdown"
+  ]
+ },
+ "requirements": [
+  "runtime/requirements.lock"
+ ],
+ "node_lock": "runtime/node/package-lock.json",
+ "platforms": {
+  "macos": "the release checks run on macOS",
+  "windows": "Windows 11: browser testing and offline generation were used in beta testing; the toolkit's own browser window is not yet confirmed",
+  "linux": "not tested"
+ },
+ "extensions": {},
+ "modes": [
+  "profile_testing",
+  "synthetic_generation"
+ ],
+ "direct_server": false,
+ "required_modules": [
+  "assistance.py",
+  "attempts.py",
+  "durable_state.py",
+  "browser_session.py",
+  "browser_tool.mjs",
+  "browser_host.mjs",
+  "browser_exchange.py",
+  "setup_handoff.py",
+  "setup_exclusivity.py",
+  "check_inputs.py",
+  "choice_codes.py",
+  "deployment.py",
+  "deployment_identity.py",
+  "discover.py",
+  "handover.py",
+  "knowledge.py",
+  "local_context.py",
+  "owner_language.py",
+  "paths.py",
+  "toml_reader.py",
+  "iso_time.py",
+  "tomli/__init__.py",
+  "tomli/_parser.py",
+  "tomli/_re.py",
+  "tomli/_types.py",
+  "privacy_scan.py",
+  "render_report.py",
+  "run_record.py",
+  "windows_privacy_check.ps1",
+  "report_counts.py",
+  "retrieval.py",
+  "routes.py",
+  "sessions.py",
+  "setup.py",
+  "verify_definition.py",
+  "workbook.py",
+  "form_resources.py",
+  "record_comparison.py",
+  "runtime_discovery.py",
+  "runtime_setup.py",
+  "browser_setup.py",
+  "identity_records.py",
+  "window_evidence.py"
+ ]
+}
