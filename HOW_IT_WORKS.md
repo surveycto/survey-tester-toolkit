@@ -22,6 +22,12 @@ After test submissions, the team downloads an export of the test data and Claude
 
 Differences between the expected pathway and the form's behavior are the findings. The report opens with a summary, then lists suggested corrections in order of importance, each referenced to a field name and its row in the form definition. It distinguishes decisions that only the survey team can make, states what passed, and states what was not tested. The survey team determines whether each fault lies in the form definition, the questionnaire or the simulation.
 
+For example, a finding can come from any of the three sources:
+
+- **The form definition**. The questionnaire asks the livestock module of every household that owns animals. In the form, the relevance expression for that module looks for a code of 1, but the choice list codes "yes" as 2, so the module is skipped for every owner. The fix goes in the form definition.
+- **The questionnaire**. The questionnaire skips the employment module for respondents under 16, while the study design defines working age as 15 and over. The form follows the questionnaire exactly, so 15-year-olds are never asked about work. The fix goes in the questionnaire, and then in the form.
+- **The simulation**. Claude creates a farmer with 25 plots and reports that the constraint capping plots at 10 rejects a real answer. The study samples only smallholders, so no respondent could report 25 plots. The profile was the problem, so the finding is withdrawn.
+
 ## Synthetic data
 
 Claude plans synthetic records from the form definition, generates a dataset in the wide CSV format of a SurveyCTO data export, and checks its structure. Teams can use it to prepare cleaning, high-frequency checks and analysis code before fieldwork.
