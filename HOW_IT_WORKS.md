@@ -34,4 +34,4 @@ Claude plans synthetic records from the form definition, generates a dataset in 
 
 ## Run records
 
-Each run records the toolkit version, whether the deployed form matched the copy prepared for the test, and the time taken at each stage, so that runs can be compared and a form can be retested after corrections.
+Each run records the toolkit version, whether the deployed form's ID and version matched the copy prepared for the test, and the time taken at each stage, so that runs can be compared and a form can be retested after corrections.
