@@ -21,7 +21,7 @@ The toolkit can be used on fielded and in-development forms today. Its methods a
 
 - Profile selection. Results improve markedly when the survey team specifies priority modules, outcomes or situations.
 - Throughput. A test that includes browser submissions currently takes about 45 to 90 minutes, most of it spent completing the web form.
-- Consistency between runs, which we have not yet measured.
+- Consistency between runs.
 
 ### Planned
 
@@ -32,13 +32,12 @@ Feedback from beta users will determine our priorities. See [Contributing and fe
 
 ## Features
 
-- **Respondent profiles.** Claude generates profiles of hypothetical respondents the study could encounter, each selected to probe a point where the form may fail to capture their circumstances: large rosters in repeat groups, respondents at eligibility boundaries, or uncommon combinations of answers. It first reviews the form definition and ranks its risks. Survey teams can set the focus of a test or supply profiles of their own.
-- **Expected pathways from the questionnaire.** For each profile, Claude records the answers the respondent would give and the path those answers should produce: which fields should be relevant and which values should satisfy their constraints. These expectations are derived from the questionnaire and study documents before the form's expressions are examined, so that the form is never tested against itself.
-- **Guided browser test submissions.** With the survey team's approval, Claude enters a sample of profiles in the form's web form and records its behavior. SurveyCTO's form engine evaluates relevance, constraints and calculations as it would in the field, and the resulting test submissions are valid SurveyCTO data. The team approves the test plan in advance, including the number of submissions, and signs in to the server itself.
-- **Verification of saved data.** After test submissions, Claude compares the exported data with the values entered, to identify values that were lost or saved differently from what was intended.
-- **Findings reports.** Differences between the expected pathway and the form's behavior are the findings. The report opens with a summary, then lists suggested corrections in order of importance, each referenced to a field name and its row in the form definition. It distinguishes decisions that only the survey team can make, states what passed, and states what was not tested. The survey team determines whether each fault lies in the form definition, the questionnaire or the simulation.
-- **Synthetic data.** Claude plans synthetic records from the form definition, generates a dataset in the wide CSV format of a SurveyCTO data export, and checks its structure. Teams can use it to prepare cleaning, high-frequency checks and analysis code before fieldwork.
-- **Run records.** Each report records the toolkit version, the form version tested and the time taken at each stage, so that runs can be compared and a form can be retested after corrections.
+- **A report of actionable findings.** The report shows where the form departs from what the questionnaire intends, such as fields hidden by a relevance expression or legitimate answers rejected by a constraint. Findings are ranked by importance, each referenced to a field and its row in the form definition, with a suggested correction. The report separates corrections from decisions only you can make, and states what passed and what was not tested.
+- **Test coverage you direct.** By default, Claude prioritizes the respondents desk testers rarely reach: large households, people at eligibility boundaries and uncommon combinations of answers. You can concentrate a test on the modules and outcomes that concern you most, or broaden it with more profiles.
+- **Synthetic data in SurveyCTO's export format.** Datasets in the wide CSV layout of a SurveyCTO data export let you write and test cleaning, high-frequency checks and analysis code before the first interview.
+- **Web submissions for visual judgment and confirmation.** Some forms depend on what appears on screen, such as images, media or field plug-ins. For these, Claude completes interviews in the web form, using its judgment to navigate them as a respondent or enumerator would, which simulated data cannot reproduce. During the beta, these interviews also confirm in SurveyCTO's own form engine what simulated testing predicts, and Claude checks the exported data against the values it entered. You approve the plan and the number of submissions, and sign in to the server yourself.
+
+For how the toolkit does this, see [How it works](HOW_IT_WORKS.md).
 
 ## Getting started
 
@@ -46,7 +45,7 @@ Feedback from beta users will determine our priorities. See [Contributing and fe
 
 - The [Claude desktop app](https://claude.ai/download), with access to Claude Code.
 - The [SurveyCTO agent skill](https://github.com/surveycto/surveycto-agent-skill).
-- Python 3.9 to 3.13. Claude checks for this during setup.
+- Python 3.9 to 3.13. Claude checks for this during setup. Claude uses Python to run the toolkit; you do not need to know Python.
 - A SurveyCTO server on which you can deploy a form for testing.
 
 ### Inputs
@@ -89,7 +88,7 @@ Unless a number is specified, the first run produces 20 records.
 
 The Survey Tester Toolkit was developed by SurveyCTO in collaboration with the World Bank's [Development Impact Evaluation (DIME)](https://www.worldbank.org/en/research/dime) department. DIME's research teams field large, complex surveys in many countries, and the collaboration began from a problem we share with them.
 
-High-quality survey data depends on well-designed questions and on accurate programming of the form. Field pilots are expensive and logistically complex, and are often administered to respondents who differ from the population of interest, so much of the testing of a form takes place at a desk. Desk testing is feasible for every survey, but it is difficult to do systematically. Testers are primed by what they expect the form to do and tend to follow its primary path, so less common branches receive little scrutiny, and the errors in them emerge during fieldwork, where they cost interviews and rework.
+High-quality survey data depends on well-designed questions and on accurate programming of the form. Field pilots are expensive and logistically complex, and are often administered to respondents who differ from the population of interest, so much of the testing of a form takes place at a desk. Desk testing is feasible for every survey, but it is difficult to do systematically. Testers are primed by what they expect the form to do and tend to follow its primary path, so less common branches receive less scrutiny, and the errors in them emerge during fieldwork, where they cost interviews and rework.
 
 Large language models offer a way to augment that review. Simulated respondents can be chosen for circumstances that test the form's assumptions, and a model can judge whether the form's behavior matches what the questionnaire intends, while SurveyCTO's form engine determines what the form actually does. DIME researchers tested early versions of the toolkit on forms they had designed and fielded, and their assessments of the findings shaped how it selects respondent profiles and reports its results. We are grateful for their contributions.
 
